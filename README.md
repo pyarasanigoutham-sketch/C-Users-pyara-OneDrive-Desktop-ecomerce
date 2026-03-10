@@ -70,3 +70,4 @@ npm run preview
   - `pages/` - React components for different routes (e.g., Login, Register, Cart, ProductDetails).
 - `package.json` - Project dependencies and scripts.
 - `vite.config.ts` - Configuration for Vite.
+# C-Users-pyara-OneDrive-Desktop-ecomerce
