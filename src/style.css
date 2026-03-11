@@ -1,6 +1,14 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --color-amazon-blue: #1E3A8A;
+  --color-amazon-orange: #F59E0B;
+  --color-bg-light: #F3F4F6;
+  --color-electric-orange: #F97316;
+  --color-premium-dark: #111827;
+  --font-inter: 'Inter', sans-serif;
+  --font-poppins: 'Poppins', sans-serif;
+}
 
 /* Custom styles */
 body {

@@ -7,8 +7,9 @@ export default {
   theme: {
     extend: {
       colors: {
-        'electric-orange': '#FF6A00',
         'premium-dark': '#111827',
+        'electric-orange': '#FF6A00',
+        'bg-light': '#F3F4F6',
       },
       fontFamily: {
         'inter': ['Inter', 'sans-serif'],

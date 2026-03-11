@@ -1,93 +1,130 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ShoppingCart, User, Menu, Search, Zap, X } from 'lucide-react';
+import { useCart } from '../../context/CartContext';
+import { useAuth } from '../../context/AuthContext';
+import { useWishlist } from '../../context/WishlistContext';
+import { ShoppingCart, User, Menu, Search, Heart, X, Package } from 'lucide-react';
+import SearchBar from './SearchBar';
+import UserDropdown from './UserDropdown';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isUserDropdownOpen, setIsUserDropdownOpen] = useState(false);
+  const { getCartCount } = useCart();
+  const { user, isAuthenticated } = useAuth();
+  const { wishlistCount } = useWishlist();
 
   return (
-    <header className="bg-white shadow-sm sticky top-0 z-50">
-      {/* Top Bar (Optional, can keep it simple or remove, let's keep it simple with main header) */}
-      <div className="container mx-auto px-4 py-4">
-        <div className="flex items-center justify-between gap-4">
+    <header className="bg-premium-dark text-white sticky top-0 z-50">
+      {/* Top Main Bar */}
+      <div className="container mx-auto px-4 py-3">
+        <div className="flex items-center gap-4 lg:gap-8 flex-wrap lg:flex-nowrap">
           
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 text-premium-dark shrink-0">
-            <Zap className="h-8 w-8 text-electric-orange fill-electric-orange" />
+          <Link to="/" className="flex items-center gap-2 shrink-0">
             <span className="text-2xl font-bold font-inter tracking-tight">
-              Electro<span className="text-electric-orange">Store</span>
+              E-<span className="text-electric-orange">SHOP</span>
             </span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8 font-medium text-gray-600">
-            <Link to="/" className="hover:text-electric-orange transition-colors">Home</Link>
-            <Link to="/products" className="hover:text-electric-orange transition-colors">Products</Link>
-            <Link to="/products?category=smartphones" className="hover:text-electric-orange transition-colors">Categories</Link>
-            <Link to="#contact" className="hover:text-electric-orange transition-colors">Contact</Link>
-          </nav>
-
-          {/* Search Bar - Hidden on small screens */}
-          <div className="hidden lg:flex flex-1 max-w-md relative">
-            <input
-              type="text"
-              placeholder="Search for electronics..."
-              className="w-full bg-gray-100 border-transparent focus:bg-white focus:border-electric-orange focus:ring-2 focus:ring-electric-orange rounded-full py-2 pl-4 pr-10 outline-none transition-all"
-            />
-            <button className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-electric-orange">
-              <Search size={20} />
-            </button>
-          </div>
+          {/* Search Bar - Center */}
+          <SearchBar />
 
           {/* Icons */}
-          <div className="flex items-center gap-4 text-premium-dark">
-            <Link to="/login" className="hidden sm:flex items-center gap-2 hover:text-electric-orange transition-colors">
-              <User size={24} />
-              <span className="text-sm font-medium">Account</span>
-            </Link>
-            <Link to="/cart" className="relative p-2 hover:text-electric-orange transition-colors">
-              <ShoppingCart size={24} />
-              <span className="absolute top-0 right-0 bg-electric-orange text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full">
-                0
+          <div className="flex items-center gap-2 sm:gap-4 shrink-0 ml-auto lg:ml-0">
+            {isAuthenticated ? (
+              <div 
+                className="relative flex flex-col border border-transparent hover:border-white hover:bg-white/10 px-3 py-1.5 rounded-sm transition-all duration-200 cursor-pointer"
+                onMouseEnter={() => setIsUserDropdownOpen(true)}
+                onMouseLeave={() => setIsUserDropdownOpen(false)}
+              >
+                 <span className="text-xs text-gray-300 transition-colors">Hello, {user?.name?.split(' ')[0] || 'User'}</span>
+                 <span className="text-sm font-bold flex items-center gap-1">
+                   Account & Lists
+                 </span>
+                 <UserDropdown isOpen={isUserDropdownOpen} onClose={() => setIsUserDropdownOpen(false)} />
+              </div>
+            ) : (
+              <Link to="/login" className="flex flex-col border border-transparent hover:border-white hover:bg-white/10 px-3 py-1.5 rounded-sm transition-all duration-200 group">
+                <span className="text-xs text-gray-300 group-hover:text-white transition-colors">Hello, sign in</span>
+                <span className="text-sm font-bold flex items-center gap-1">
+                  <User size={16} className="hidden sm:block text-electric-orange group-hover:text-white transition-colors" /> Account
+                </span>
+              </Link>
+            )}
+            
+            <Link to="/orders" className="flex flex-col border border-transparent hover:border-white hover:bg-white/10 px-3 py-1.5 rounded-sm transition-all duration-200 group">
+              <span className="text-xs text-gray-300 group-hover:text-white transition-colors">Returns</span>
+              <span className="text-sm font-bold flex items-center gap-1">
+                <Package size={16} className="hidden sm:block text-electric-orange group-hover:text-white transition-colors" /> & Orders
               </span>
             </Link>
-            <button 
-              className="md:hidden p-2 text-gray-600 hover:text-electric-orange"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-            >
-              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
 
-        </div>
-      </div>
+            <Link to="/wishlist" className="relative flex items-center gap-2 border border-transparent hover:border-white hover:bg-white/10 px-3 py-1.5 rounded-sm transition-all duration-200 group">
+              <div className="relative flex items-end pb-1">
+                <Heart size={26} className="text-white group-hover:text-pink-500 transition-all duration-300 transform group-hover:scale-110" />
+                <span className="absolute -top-1 -right-1 bg-pink-500 text-white text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full z-20 shadow-sm border border-premium-dark">
+                  {wishlistCount}
+                </span>
+              </div>
+              <span className="text-sm font-bold hidden sm:block mt-auto pb-0.5 group-hover:text-pink-400 transition-colors">Wishlist</span>
+            </Link>
 
-      {/* Mobile Search - Visible only on small screens */}
-      <div className="lg:hidden px-4 pb-4">
-        <div className="relative">
-          <input
-            type="text"
-            placeholder="Search products..."
-            className="w-full bg-gray-100 border-transparent focus:bg-white focus:border-electric-orange focus:ring-2 focus:ring-electric-orange rounded-full py-2 pl-4 pr-10 outline-none transition-all"
-          />
-          <Search size={20} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400" />
-        </div>
-      </div>
-
-      {/* Mobile Navigation */}
-      {isMenuOpen && (
-        <nav className="md:hidden border-t border-gray-100 bg-white absolute w-full left-0 px-4 py-4 flex flex-col gap-4 shadow-lg">
-          <Link to="/" className="text-gray-600 font-medium hover:text-electric-orange" onClick={() => setIsMenuOpen(false)}>Home</Link>
-          <Link to="/products" className="text-gray-600 font-medium hover:text-electric-orange" onClick={() => setIsMenuOpen(false)}>Products</Link>
-          <Link to="/products?category=smartphones" className="text-gray-600 font-medium hover:text-electric-orange" onClick={() => setIsMenuOpen(false)}>Categories</Link>
-          <Link to="#contact" className="text-gray-600 font-medium hover:text-electric-orange" onClick={() => setIsMenuOpen(false)}>Contact</Link>
-          <div className="border-t border-gray-100 pt-4 mt-2">
-            <Link to="/login" className="flex items-center gap-2 text-gray-600 font-medium hover:text-electric-orange" onClick={() => setIsMenuOpen(false)}>
-              <User size={20} />
-              Login / Register
+            <Link to="/cart" className="relative flex items-center gap-2 border border-transparent hover:border-white hover:bg-white/10 px-3 py-1.5 rounded-sm transition-all duration-200 group">
+              <div className="relative flex items-end pb-1">
+                <ShoppingCart size={32} className="text-white group-hover:text-electric-orange transition-colors" />
+                <span className="absolute -top-1 left-3 bg-electric-orange text-gray-900 text-sm font-bold w-5 h-5 flex items-center justify-center rounded-full z-20">
+                  {getCartCount()}
+                </span>
+              </div>
+              <span className="text-sm font-bold hidden xl:block mt-auto pb-0.5 group-hover:text-electric-orange transition-colors">Cart</span>
             </Link>
           </div>
-        </nav>
+
+        </div>
+      </div>
+
+      {/* Secondary Navigation */}
+      <div className="bg-gray-900 px-4 py-2">
+        <div className="container mx-auto flex items-center gap-6 overflow-x-auto whitespace-nowrap text-sm font-medium">
+          <button 
+            className="flex items-center gap-1 hover:text-electric-orange md:hidden"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          >
+            <Menu size={20} /> All
+          </button>
+          <div className="hidden md:flex gap-4">
+             <Link to="/" className="hover:text-electric-orange border border-transparent hover:border-white px-2 py-1 rounded transition-colors">Home</Link>
+             <Link to="/products" className="hover:text-electric-orange border border-transparent hover:border-white px-2 py-1 rounded transition-colors">Products</Link>
+             <Link to="/products?category=smartphones" className="hover:text-electric-orange border border-transparent hover:border-white px-2 py-1 rounded transition-colors">Categories</Link>
+             <Link to="/deals" className="hover:text-electric-orange border border-transparent hover:border-white px-2 py-1 rounded transition-colors font-bold">Today's Deals</Link>
+             <Link to="/contact" className="hover:text-electric-orange border border-transparent hover:border-white px-2 py-1 rounded transition-colors">Contact</Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Menu Backdrop */}
+      {isMenuOpen && (
+        <div className="fixed inset-0 bg-black/50 z-50 md:hidden" onClick={() => setIsMenuOpen(false)}>
+          <div className="bg-white text-gray-900 w-64 h-full p-4 relative shadow-xl" onClick={e => e.stopPropagation()}>
+            <button className="absolute top-4 right-4 text-gray-500 hover:text-premium-dark p-2" onClick={() => setIsMenuOpen(false)}>
+               <X size={24} />
+            </button>
+            <h2 className="text-xl font-bold mb-6 text-premium-dark border-b pb-4 mt-2">Browse Store</h2>
+            <nav className="flex flex-col gap-5">
+              <Link to="/" className="font-medium text-lg text-gray-700 hover:text-electric-orange flex items-center" onClick={() => setIsMenuOpen(false)}>Home</Link>
+              <Link to="/products" className="font-medium text-lg text-gray-700 hover:text-electric-orange flex items-center" onClick={() => setIsMenuOpen(false)}>Products</Link>
+               <Link to="/products?category=smartphones" className="font-medium text-lg text-gray-700 hover:text-electric-orange flex items-center" onClick={() => setIsMenuOpen(false)}>Categories</Link>
+              <Link to="/deals" className="font-medium text-lg text-gray-700 hover:text-electric-orange flex items-center" onClick={() => setIsMenuOpen(false)}>Deals</Link>
+              <Link to="/contact" className="font-medium text-lg text-gray-700 hover:text-electric-orange flex items-center" onClick={() => setIsMenuOpen(false)}>Contact</Link>
+              <div className="border-t border-gray-200 pt-5 mt-2">
+                 <Link to="/login" className="font-medium text-lg text-premium-dark hover:text-electric-orange flex items-center gap-2" onClick={() => setIsMenuOpen(false)}>
+                    <User size={20} /> Sign In
+                 </Link>
+              </div>
+            </nav>
+          </div>
+        </div>
       )}
     </header>
   );

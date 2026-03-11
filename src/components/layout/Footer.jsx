@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Zap, Facebook, Twitter, Instagram, Youtube, MapPin, Phone, Mail } from 'lucide-react';
+import { Facebook, Twitter, Instagram, Youtube, MapPin, Phone, Mail } from 'lucide-react';
 
 const Footer = () => {
   return (
@@ -11,9 +11,8 @@ const Footer = () => {
           {/* Brand Info */}
           <div>
             <Link to="/" className="flex items-center gap-2 text-white mb-6">
-              <Zap className="h-8 w-8 text-electric-orange fill-electric-orange" />
               <span className="text-2xl font-bold font-inter tracking-tight">
-                Electro<span className="text-electric-orange">Store</span>
+                E-<span className="text-electric-orange">SHOP</span>
               </span>
             </Link>
             <p className="text-gray-400 mb-6 leading-relaxed">
@@ -75,7 +74,7 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="text-electric-orange shrink-0" size={20} />
-                <span>support@electrostore.com</span>
+                <span>support@eshop.com</span>
               </li>
             </ul>
           </div>
@@ -83,8 +82,8 @@ const Footer = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-gray-800 text-center md:text-left flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
-          <p>&copy; {new Date().getFullYear()} ElectroStore. All rights reserved.</p>
+        <div className="pt-8 border-t border-gray-800 text-center md:text-left flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
+          <p>&copy; {new Date().getFullYear()} E-SHOP. All rights reserved.</p>
           <div className="flex gap-6">
             <Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
             <Link to="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
