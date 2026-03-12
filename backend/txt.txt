@@ -1,0 +1,6 @@
+Server:  UnKnown
+Address:  fe80::6ba:d6ff:fe48:f1e2
+
+cluster0.rgsjghm.mongodb.net	text =
+
+	"authSource=admin&replicaSet=atlas-fmj38o-shard-0"
