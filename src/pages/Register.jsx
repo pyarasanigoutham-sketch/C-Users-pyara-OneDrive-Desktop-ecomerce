@@ -13,7 +13,7 @@ const Register = () => {
   });
   const [isLoading, setIsLoading] = useState(false);
   
-  const { register } = useAuth();
+  const { register, loginWithGoogle } = useAuth();
   const { addToast } = useToast();
   const navigate = useNavigate();
 
@@ -42,17 +42,30 @@ const Register = () => {
 
     setIsLoading(true);
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 800));
-      await register({ 
-        name: formData.name, 
-        email: formData.email, 
-        password: formData.password 
-      });
+      await register(
+        formData.name, 
+        formData.email, 
+        formData.password 
+      );
       addToast('Account created successfully! Welcome to E-SHOP.', 'success');
       navigate('/');
     } catch (error) {
-       addToast('Failed to create account. Email might be in use.', 'error');
+      console.error('Registration error:', error);
+      addToast(error.message || 'Failed to create account.', 'error');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleSocialLogin = async (provider) => {
+    setIsLoading(true);
+    try {
+      await loginWithGoogle();
+      addToast('Welcome to E-SHOP!', 'success');
+      navigate('/');
+    } catch (error) {
+      console.error('Social login error:', error);
+      addToast(error.message || 'Failed to sign in', 'error');
     } finally {
       setIsLoading(false);
     }
@@ -151,6 +164,7 @@ const Register = () => {
                 <>Sign Up <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" /></>
               )}
             </button>
+
             <p className="text-xs text-center text-gray-500 mt-2 px-6">
               By signing up, you agree to our <a href="#" className="underline hover:text-electric-orange">Terms of Service</a> and <a href="#" className="underline hover:text-electric-orange">Privacy Policy</a>.
             </p>

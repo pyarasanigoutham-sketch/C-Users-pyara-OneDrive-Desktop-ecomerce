@@ -1,35 +1,63 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useState, useEffect } from 'react';
 
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  // Load user from localStorage on init
+  useEffect(() => {
+    const savedUser = localStorage.getItem('ecom_user');
+    if (savedUser) {
+      setUser(JSON.parse(savedUser));
+      setIsAuthenticated(true);
+    }
+    setLoading(false);
+  }, []);
 
   const login = async (email, password) => {
-    setLoading(true);
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    setUser({ email, name: email.split('@')[0] });
+    // Simulate API delay
+    await new Promise(resolve => setTimeout(resolve, 800));
+    
+    const mockUser = {
+      uid: 'mock-123',
+      email: email,
+      name: email.split('@')[0],
+      photoURL: null
+    };
+    
+    setUser(mockUser);
     setIsAuthenticated(true);
-    setLoading(false);
-    return true;
+    localStorage.setItem('ecom_user', JSON.stringify(mockUser));
+    return { user: mockUser };
   };
 
   const register = async (name, email, password) => {
-    setLoading(true);
-    // Simulate API call
     await new Promise(resolve => setTimeout(resolve, 1000));
-    setUser({ name, email });
+    
+    const mockUser = {
+      uid: 'mock-' + Date.now(),
+      email: email,
+      name: name,
+      photoURL: null
+    };
+    
+    setUser(mockUser);
     setIsAuthenticated(true);
-    setLoading(false);
-    return true;
+    localStorage.setItem('ecom_user', JSON.stringify(mockUser));
+    return { user: mockUser };
   };
 
-  const logout = () => {
+  const logout = async () => {
     setUser(null);
     setIsAuthenticated(false);
+    localStorage.removeItem('ecom_user');
+  };
+
+  const loginWithGoogle = async () => {
+    return login('google-user@example.com', 'dummy');
   };
 
   return (
@@ -39,9 +67,10 @@ export const AuthProvider = ({ children }) => {
       loading,
       login,
       register,
-      logout
+      logout,
+      loginWithGoogle
     }}>
-      {children}
+      {!loading && children}
     </AuthContext.Provider>
   );
 };

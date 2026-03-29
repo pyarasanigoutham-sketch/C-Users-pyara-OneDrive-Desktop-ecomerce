@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Mail, Lock, ArrowRight, Github } from 'lucide-react';
+import { Mail, Lock, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 
@@ -9,7 +9,7 @@ const Login = () => {
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   
-  const { login } = useAuth();
+  const { login, loginWithGoogle } = useAuth();
   const { addToast } = useToast();
   const navigate = useNavigate();
   const location = useLocation();
@@ -25,13 +25,26 @@ const Login = () => {
 
     setIsLoading(true);
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 800));
-      await login({ email, password });
+      await login(email, password);
       addToast('Welcome back to E-SHOP!', 'success');
       navigate(from, { replace: true });
     } catch (error) {
-           addToast('Invalid email or password', 'error');
+      console.error('Login error:', error);
+      addToast(error.message || 'Invalid email or password', 'error');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleSocialLogin = async (provider) => {
+    setIsLoading(true);
+    try {
+      await loginWithGoogle();
+      addToast('Welcome to E-SHOP!', 'success');
+      navigate(from, { replace: true });
+    } catch (error) {
+      console.error('Social login error:', error);
+      addToast(error.message || 'Failed to sign in', 'error');
     } finally {
       setIsLoading(false);
     }
@@ -100,22 +113,6 @@ const Login = () => {
               )}
             </button>
             
-            <div className="relative flex items-center py-4">
-               <div className="grow border-t border-gray-200"></div>
-               <span className="shrink-0 mx-4 text-gray-400 text-sm font-medium">Or continue with</span>
-               <div className="grow border-t border-gray-200"></div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              <button type="button" className="flex items-center justify-center gap-2 border border-gray-200 hover:bg-gray-50 py-3 rounded-xl transition-colors font-medium text-gray-700">
-                <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" className="w-5 h-5" />
-                Google
-              </button>
-              <button type="button" className="flex items-center justify-center gap-2 border border-gray-200 hover:bg-gray-50 py-3 rounded-xl transition-colors font-medium text-gray-700">
-                <Github size={20} />
-                GitHub
-              </button>
-            </div>
 
           </form>
 
