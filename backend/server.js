@@ -2,6 +2,8 @@ import express from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
 import connectDB from './config/db.js';
+
+
 import { notFound, errorHandler } from './middleware/errorMiddleware.js';
 
 import productRoutes from './routes/productRoutes.js';
@@ -14,6 +16,8 @@ dotenv.config();
 // Connect to database
 connectDB();
 
+
+
 const app = express();
 
 // Body parser
@@ -21,6 +25,9 @@ app.use(express.json());
 
 // Enable CORS
 app.use(cors());
+
+// app.use('/api/newroute', newRouteFile);
+// app.use(yourMiddleware);
 
 // Routes
 app.use('/api/products', productRoutes);

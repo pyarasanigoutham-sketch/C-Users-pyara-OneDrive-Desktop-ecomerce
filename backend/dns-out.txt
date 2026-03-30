@@ -1,0 +1,1 @@
+[{"name":"ac-7q9bll4-shard-00-00.5s1clk4.mongodb.net","port":27017,"priority":0,"weight":0,"type":"SRV"},{"name":"ac-7q9bll4-shard-00-02.5s1clk4.mongodb.net","port":27017,"priority":0,"weight":0,"type":"SRV"},{"name":"ac-7q9bll4-shard-00-01.5s1clk4.mongodb.net","port":27017,"priority":0,"weight":0,"type":"SRV"}]
